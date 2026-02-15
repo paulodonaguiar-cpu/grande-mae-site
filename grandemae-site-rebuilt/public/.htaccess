@@ -1,0 +1,44 @@
+# SPA Router - Redireciona todas as requisições não-existentes para index.html
+RewriteEngine On
+RewriteBase /
+
+# Manter index.html como está
+RewriteRule ^index\.html$ - [L]
+
+# Se for arquivo ou diretório real, nao reescrever
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirecionar para index.html para SPA funcionar
+RewriteRule . /index.html [L]
+
+# Cache headers para assets estáticos
+<FilesMatch "\.(js|css|woff|woff2|ttf|svg|eot|gif|jpg|jpeg|png|webp)$">
+  Header set Cache-Control "public, max-age=31536000, immutable"
+  Header set ETag ""
+</FilesMatch>
+
+# Não cachear HTML
+<FilesMatch "\.html$">
+  Header set Cache-Control "public, max-age=3600, must-revalidate"
+</FilesMatch>
+
+# Gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Prevenir listagem de diretórios
+Options -Indexes
+
+# Segurança - Bloquear acesso a arquivos sensíveis
+<FilesMatch "(^#.*#|\.db|\.htaccess|\.htpasswd|\.ini|\.log|\.md|\.sql|\.zip)$">
+  Order allow,deny
+  Deny from all
+</FilesMatch>
+
+# Adicionar headers de segurança
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"

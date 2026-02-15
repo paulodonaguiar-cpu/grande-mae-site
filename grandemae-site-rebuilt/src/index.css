@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos globais para o projeto */
+.hero-bg-img {
+  background-image: url('https://via.placeholder.com/1920x800/4B0082/FFFFFF?text=Grande+Mae+Hero');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Ajuste de contraste para artigos */
+.article-contrast .text-gray-600 {
+  color: #374151; /* gray-700 */
+}
